@@ -102,6 +102,12 @@ The arXiv browser is a Zotero window for reading arXiv's announcements. It is no
 
 ### Getting started
 
+Use **arXiv** or **INSPIRE** at the top of the window to switch sources. **INSPIRE** searches its literature database, including records without an arXiv ID. Select a result to read its abstract. Both views keep their current results and position when you switch.
+
+In the **INSPIRE** view, enter a native INSPIRE query or open **Easy Search…** to combine the search fields from SPIRES. Enter author initials and surnames as on INSPIRE. Title words can appear in any order. **Fill search box** lets you edit the generated query before running it. **Search** submits it immediately. Sort by newest or most cited. Each page loads as you open it. Text and quick filters update the list and charts across pages. As in the sidebar, selecting chart bars narrows the list while keeping the distribution visible.
+
+Click an INSPIRE title to open its record, or select the row to read its abstract in the window. Follow authors or citing papers and use **Back** to return to the same page and selection. The result rows use the same library markers, import picker, PDF controls and citation-copy actions as the sidebar. Once a paper is in your library, use **Add note or tags…** in its details.
+
 1. **Subscribe**: click **New…**, name the subscription, and tick categories in the category picker (search by name or identifier, e.g. `math.AG` or `quantum`). Choose the sections to show (new submissions, cross-lists, replacements) and click **Save**.
 2. **Pick days**: click the day button (it reads **Newest day ▾** at first) and choose a preset, or pick days in the calendar and click **Load**.
 3. **Read**: move through the papers with `j` / `k`; the detail pane on the right shows the chosen paper with its abstract. `n` / `p` turn the page.
@@ -115,7 +121,9 @@ The arXiv browser is a Zotero window for reading arXiv's announcements. It is no
   - The editor shows how many requests a first load takes and its minimum duration, and suggests a whole archive when more than 10 categories are chosen.
 - **Category chips** under the subscription filter the list: click shows only that category, Ctrl/Cmd+click adds or removes one, Shift+click picks a range, and clicking the only chosen chip again shows all.
 - **Calendar**: announcement days (Monday to Friday) within arXiv's last 90 days can be picked. Click picks one day, Ctrl/Cmd+click adds or removes a day, Shift+click picks a range. Picked days are fetched only when you click **Load**; the calendar shows how many requests that takes if the days are not cached.
+- **Loading**: cached papers from a past announcement appear while missing categories are fetched. Papers are added as each category arrives, with the categories selected by the chips fetched first. When arXiv's announcement links confirm that a date had no announcement, the browser skips the remaining category requests for that date.
 - **Presets** load at once: **Newest day**, **Last 5 announcement days**, **This week**, **Unread days**.
+- **Papers available early**: when a category in **Newest day** still shows the previous announcement, the browser checks arXiv's public metadata for recent first versions. It shows papers it finds above the announcements, where you can read or add them. Once the announcement arrives, its date, sections and order take over.
 - **Unread days**: a blue dot marks each announcement day not yet read in this subscription, counted from the day the subscription was made.
   - A day is marked read once its complete listing has been shown.
   - **Mark read** / **Mark unread** act on the picked days; **Mark all read** clears every dot without fetching anything.
@@ -128,8 +136,9 @@ The arXiv browser is a Zotero window for reading arXiv's announcements. It is no
 - **Sort**: **Announcement order** (grouped as New submissions, Cross-lists, Replacements), **arXiv ID ↑ / ↓**, or **Primary category**. The **New submissions**, **Cross-lists** and **Replacements** boxes choose the sections shown and are saved with the subscription; a paper listed in several sections appears once.
 - **Abstracts** are folded in the list by default: **Abstract ▸** on a row or `Space` unfolds one, the **Abstracts** box unfolds all. Formulas are rendered as set by **Abstract LaTeX** in Preferences.
 - **Detail pane**: title, authors, arXiv ID, version, announcement date, categories, where the paper was announced (e.g. "hep-ph: new submission; hep-th: cross-list"), comments, journal reference, the paper's library state with its actions, **Copy BibTeX**, **PDF**, **HTML**, and the abstract. The divider between list and pane can be dragged (or moved with ← / → when focused); its position is remembered. For a paper with several versions, **version** is a chooser: picking an older version fetches it once from the arXiv API and shows its title, authors, abstract and submission date; **PDF** and **HTML** then refer to that version.
+- **Notes and tags**: for papers already in the library, **Add note or tags…** creates a Zotero child note, adds tags to the paper, or does both. Choose the item if several editable copies exist. Drag anywhere along the dialog’s title bar to move it.
 - **Filter box**: words or `"quoted phrases"` matched against authors, title, arXiv ID, categories, comments, journal reference (including shorthand such as `PRL`, `PRD`, `JHEP`) and abstract. Its history is shared with the References panel.
-- **Quick filters (⏳)**: **Local items**, **Online items**, **≤10 Authors**, **Published** (has a journal reference), **arXiv only**.
+- **Quick filters (⏳)**: **Local items**, **Online items**, **≤10 Authors**, **Has journal reference**, **arXiv only**.
 - **In-library marks** (by arXiv ID, over all your libraries, trash excluded): ● in your library (click selects it in the main window), ②, ③ … several items, ⊕ not in your library (click adds it), ? the library could not be read (click tries again). The detail pane shows **✓ In your library** with **Show in library**.
 - **PDF button**: green when the paper's item has a PDF, which a click opens in Zotero. A paper in your library without a PDF shows the blue download icon, as in the References panel: a click runs Zotero's **Find Full Text** on its item, and the button turns green when a PDF is found (in the detail pane the button reads **Find Full Text**; for an older version chosen there, **PDF** opens arXiv's PDF of that version). A paper not in your library: a click opens arXiv's PDF in your web browser.
 - **Author card**: hover an author name. When INSPIRE has the paper, the INSPIRE author card appears; otherwise a local card. Both show the author's papers in your library and a link to the author's arXiv search.
